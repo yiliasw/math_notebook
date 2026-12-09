@@ -1,0 +1,26 @@
+// Draft grammar: all numeric literals require one explicit unit.
+start: _NL* statement (_NL+ statement)* _NL*
+
+?statement: NAME "=" expr                 -> assignment
+          | "convert" NAME "to" target_unit -> conversion
+
+?expr: expr "+" term -> add
+     | expr "-" term -> subtract
+     | term
+
+?term: term "*" factor -> multiply
+     | term "/" factor -> divide
+     | factor
+
+?factor: SIGNED_NUMBER UNIT -> quantity
+       | NAME                -> variable
+       | "(" expr ")"        -> parenthesized
+
+target_unit: UNIT ("/" UNIT)?
+
+UNIT.3: "km" | "cm" | "mm" | "m" | "min" | "h" | "s" | "kg" | "g"
+%import common.SIGNED_NUMBER
+%import common.CNAME -> NAME
+_NL: /\r?\n/
+%ignore /[ \t\f]+/
+%ignore /#[^\n]*/
