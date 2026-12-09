@@ -1,0 +1,3 @@
+-r requirements.txt
+# Optional Gemini / Vertex AI integration (current Google Gen AI SDK v3)
+google-genai>=3.0,<4
